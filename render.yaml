@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: live-data-chat
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false          # you paste this in the Render dashboard
+      - key: DATA_URL
+        sync: false          # URL of your live data (JSON/CSV/text)
+      - key: DATABASE_URL
+        fromDatabase:
+          name: chat-db
+          property: connectionString
+
+databases:
+  - name: chat-db
+    plan: free
